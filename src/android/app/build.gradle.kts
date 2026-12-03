@@ -9,7 +9,7 @@ plugins {
 
 apply(from = rootProject.file("gradle/validate-androidkit-resources.gradle"))
 
-val composeBom = dependencies.platform("androidx.compose:compose-bom:2026.11.01")
+val composeBom = dependencies.platform("androidx.compose:compose-bom:2026.12.00")
 val screenshotVersion = "0.0.1-alpha17"
 
 android {
@@ -156,9 +156,9 @@ dependencies {
     implementation("net.mamby.androidkit:navigation3")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
     implementation("androidx.compose.animation:animation")
-    implementation("androidx.compose.foundation:foundation:1.13.0")
+    implementation("androidx.compose.foundation:foundation:1.13.1")
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.material3:material3-adaptive-navigation-suite")
     implementation("androidx.compose.material3.adaptive:adaptive:$adaptiveVersion")
@@ -181,13 +181,13 @@ dependencies {
     implementation("androidx.navigation3:navigation3-runtime:$navigation3Version")
     implementation("androidx.navigation3:navigation3-ui:$navigation3Version")
     implementation("androidx.work:work-runtime:$workVersion")
-    implementation("com.google.dagger:hilt-android:2.60.1")
+    implementation("com.google.dagger:hilt-android:2.61")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
-    ksp("com.google.dagger:hilt-compiler:2.60.1")
+    ksp("com.google.dagger:hilt-compiler:2.61")
     ksp("androidx.hilt:hilt-compiler:1.4.0")
-    kspAndroidTest("com.google.dagger:hilt-compiler:2.60.1")
+    kspAndroidTest("com.google.dagger:hilt-compiler:2.61")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
@@ -202,5 +202,5 @@ dependencies {
     androidTestImplementation("androidx.test:rules:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.work:work-testing:$workVersion")
-    androidTestImplementation("com.google.dagger:hilt-android-testing:2.60.1")
+    androidTestImplementation("com.google.dagger:hilt-android-testing:2.61")
 }
