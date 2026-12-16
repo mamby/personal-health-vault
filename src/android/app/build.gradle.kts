@@ -10,7 +10,7 @@ plugins {
 apply(from = rootProject.file("gradle/validate-androidkit-resources.gradle"))
 
 val composeBom = dependencies.platform("androidx.compose:compose-bom:2026.12.00")
-val screenshotVersion = "0.0.1-alpha17"
+val screenshotVersion = "0.0.1-alpha18"
 
 android {
     namespace = "net.mamby.health"
@@ -143,6 +143,9 @@ dependencies {
     val workVersion = "2.12.0"
 
     constraints {
+        add("ksp", "org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0") {
+            because("Hilt must read Kotlin 2.5 metadata during component generation.")
+        }
         implementation("androidx.concurrent:concurrent-futures-ktx:1.3.0") {
             because("WorkManager testing requires the app and test APK to share Concurrent Futures 1.3.0")
         }
@@ -168,10 +171,10 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-text")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.datastore:datastore-preferences:1.3.0")
-    implementation("androidx.fragment:fragment-ktx:1.9.1")
+    implementation("androidx.fragment:fragment-ktx:1.9.2")
     implementation("androidx.hilt:hilt-work:1.4.0")
     implementation("androidx.lifecycle:lifecycle-process:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion")
