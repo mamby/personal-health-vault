@@ -561,7 +561,7 @@ class ComposeScreensInstrumentedTest {
         TopLevelDestination.compactPrimary.forEach { destination ->
             val label = composeRule.activity.getString(destination.label)
             val node = composeRule
-                .onNodeWithContentDescription(label, useUnmergedTree = true)
+                .onNodeWithContentDescription(label)
                 .assertIsDisplayed()
                 .fetchSemanticsNode()
             assertEquals(Role.Tab, node.config[SemanticsProperties.Role])
@@ -572,8 +572,9 @@ class ComposeScreensInstrumentedTest {
                 .onNodeWithContentDescription(composeRule.activity.getString(destination.label))
                 .assertDoesNotExist()
         }
+        val more = composeRule.activity.getString(net.mamby.androidkit.compose.R.string.androidkit_compose_more)
         composeRule
-            .onNodeWithContentDescription(composeRule.activity.getString(R.string.action_more))
+            .onNodeWithContentDescription(more)
             .assertIsDisplayed()
             .performClick()
         composeRule

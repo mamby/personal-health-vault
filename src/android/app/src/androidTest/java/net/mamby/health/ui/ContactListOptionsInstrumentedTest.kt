@@ -120,7 +120,7 @@ class ContactListOptionsInstrumentedTest {
             assertTrue(summaries[5].activeFilters.isEmpty())
         }
         composeRule.onNodeWithContentDescription(
-            "Showing 6 of 7 · Has phone number · Has email address · Name, A to Z",
+            "Name, A to Z · Has phone number · Has email address · 6 contacts · Showing 6 of 7",
         ).assertIsDisplayed().assertHasNoClickAction()
     }
 
@@ -481,12 +481,17 @@ class ContactListOptionsInstrumentedTest {
         total: Int,
     ): SemanticsNodeInteraction {
         val numbers = NumberFormat.getIntegerInstance(uiContext.resources.configuration.locales[0])
-        val description = (listOf(uiContext.getString(
-            KitR.string.androidkit_compose_list_summary_result_count, numbers.format(shown), numbers.format(total),
-        )) + filters.map(uiContext::getString) + uiContext.getString(
-            KitR.string.androidkit_compose_sort_description, uiContext.getString(field), directionLabel(direction, field),
-        )).joinToString(uiContext.getString(KitR.string.androidkit_compose_list_summary_separator))
-        return composeRule.onNodeWithContentDescription(description).assertIsDisplayed().assertHasNoClickAction()
+        val quantity = uiContext.resources.getQuantityString(R.plurals.contacts_list_count, shown, numbers.format(shown))
+        var summary = hasContentDescription(quantity, substring = true) and
+            hasContentDescription(uiContext.getString(field), substring = true) and
+            hasContentDescription(directionLabel(direction, field), substring = true)
+        for (filter in filters.ifEmpty { listOf(KitR.string.androidkit_compose_list_summary_all) }) {
+            summary = summary and hasContentDescription(uiContext.getString(filter), substring = true)
+        }
+        if (shown != total || filters.isNotEmpty()) {
+            summary = summary and hasContentDescription(numbers.format(total), substring = true)
+        }
+        return composeRule.onNode(summary).assertIsDisplayed().assertHasNoClickAction()
     }
 
     private fun contact(id: Long, name: String, added: Long = 0, modified: Long = 0) = VaultContact(
